@@ -1,0 +1,313 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #0b0e14;
+  --bg-elevated: #12161f;
+  --bg-card: #161b26;
+  --border: #232a38;
+
+  --text-primary: #eef1f6;
+  --text-secondary: #8892a4;
+  --text-muted: #5c6579;
+
+  --accent: #37c7ff;
+
+  --status-normal: #2ecc71;
+  --status-warning: #f5a623;
+  --status-critical: #ff4d4f;
+  --status-info: #37c7ff;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  --font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.brand h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.vehicle-id {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ---------- Dashboard layout ---------- */
+.dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+/* ---------- Card base ---------- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.card-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- KPI cards ---------- */
+.kpi-value {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kpi-value .unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: var(--space-1);
+}
+
+.kpi-sub {
+  margin: var(--space-2) 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.kpi-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.kpi-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--status-normal);
+  transition: width 0.6s ease, background-color 0.4s ease;
+}
+
+/* Status-driven accent overrides (color only, no layout change) */
+.status-warning .kpi-bar-fill,
+.kpi-bar-fill.status-warning {
+  background: var(--status-warning);
+}
+
+.status-critical .kpi-bar-fill,
+.kpi-bar-fill.status-critical {
+  background: var(--status-critical);
+}
+
+/* ---------- Status pill ---------- */
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--status-normal);
+}
+
+.status-pill.status-warning {
+  background: rgba(245, 166, 35, 0.15);
+  color: var(--status-warning);
+}
+
+.status-pill.status-critical {
+  background: rgba(255, 77, 79, 0.15);
+  color: var(--status-critical);
+}
+
+/* ---------- Map / location ---------- */
+.coords-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+#coords-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.map-canvas {
+  height: 320px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Dark tint over Leaflet's default light tiles for automotive theme cohesion */
+.map-canvas .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.1) saturate(0.6);
+}
+
+/* ---------- Secondary metrics ---------- */
+.mini-card .mini-value {
+  margin: var(--space-1) 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.mini-card .mini-value .unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: var(--space-1);
+}
+
+#engine-status {
+  color: var(--status-normal);
+}
+
+/* ---------- Alerts ---------- */
+.alerts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-size: 13px;
+  animation: fade-in 0.3s ease;
+}
+
+.alert-icon {
+  font-size: 10px;
+}
+
+.alert-normal .alert-icon { color: var(--status-normal); }
+.alert-warning .alert-icon { color: var(--status-warning); }
+.alert-critical .alert-icon { color: var(--status-critical); }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive breakpoints ---------- */
+@media (max-width: 1024px) {
+  .kpi-row,
+  .secondary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .kpi-row,
+  .secondary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    padding: var(--space-3);
+  }
+}

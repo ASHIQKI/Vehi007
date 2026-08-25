@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vehicle Telemetry Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <h1>Vehicle Telemetry</h1>
+  </div>
+  <div class="header-meta">
+    <span class="vehicle-id">Unit&nbsp;VT-204</span>
+    <span class="last-sync" id="last-sync" data-testid="last-sync">Last updated just now</span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <!-- Hero KPI row: primary glanceable metrics -->
+  <section class="kpi-row" aria-label="Primary vehicle metrics">
+    <article class="card kpi-card" id="card-speed" data-testid="card-speed">
+      <h2 class="card-label">Speed</h2>
+      <p class="kpi-value"><span id="speed-value" data-testid="speed-value">0</span><span class="unit">km/h</span></p>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="speed-bar" data-testid="speed-bar"></div></div>
+    </article>
+
+    <article class="card kpi-card" id="card-fuel" data-testid="card-fuel">
+      <h2 class="card-label">Fuel Capacity</h2>
+      <p class="kpi-value"><span id="fuel-value" data-testid="fuel-value">0</span><span class="unit">%</span></p>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="fuel-bar" data-testid="fuel-bar"></div></div>
+      <p class="kpi-sub" id="fuel-range" data-testid="fuel-range">-- km range</p>
+    </article>
+
+    <article class="card kpi-card" id="card-temp" data-testid="card-temp">
+      <h2 class="card-label">Engine Temp</h2>
+      <p class="kpi-value"><span id="temp-value" data-testid="temp-value">0</span><span class="unit">&deg;C</span></p>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="temp-bar" data-testid="temp-bar"></div></div>
+    </article>
+
+    <article class="card kpi-card" id="card-battery" data-testid="card-battery">
+      <h2 class="card-label">Battery</h2>
+      <p class="kpi-value"><span id="battery-value" data-testid="battery-value">0.0</span><span class="unit">V</span></p>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="battery-bar" data-testid="battery-bar"></div></div>
+    </article>
+  </section>
+
+  <!-- Location panel with real Leaflet map -->
+  <section class="card map-card" aria-label="Vehicle location" data-testid="map-card">
+    <div class="card-header">
+      <h2 class="card-label">Location</h2>
+      <span class="status-pill status-normal" id="gps-status" data-testid="gps-status">GPS Locked</span>
+    </div>
+    <div class="coords-row">
+      <span id="coords-value" data-testid="coords-value">0.00000, 0.00000</span>
+      <span class="coords-address" id="address-value" data-testid="address-value">Resolving address&hellip;</span>
+    </div>
+    <div id="map" class="map-canvas" role="img" aria-label="Live vehicle position map" data-testid="map-canvas"></div>
+  </section>
+
+  <!-- Secondary metrics -->
+  <section class="secondary-grid" aria-label="Secondary vehicle metrics">
+    <article class="card mini-card" data-testid="card-odometer">
+      <h3 class="card-label">Odometer</h3>
+      <p class="mini-value"><span id="odometer-value" data-testid="odometer-value">0</span><span class="unit">km</span></p>
+    </article>
+    <article class="card mini-card" data-testid="card-trip-distance">
+      <h3 class="card-label">Trip Distance</h3>
+      <p class="mini-value"><span id="trip-value" data-testid="trip-value">0.0</span><span class="unit">km</span></p>
+    </article>
+    <article class="card mini-card" data-testid="card-tire-pressure">
+      <h3 class="card-label">Tire Pressure</h3>
+      <p class="mini-value"><span id="tire-value" data-testid="tire-value">0</span><span class="unit">psi</span></p>
+    </article>
+    <article class="card mini-card" data-testid="card-engine-status">
+      <h3 class="card-label">Engine Status</h3>
+      <p class="mini-value" id="engine-status" data-testid="engine-status">Idle</p>
+    </article>
+  </section>
+
+  <!-- Alerts feed -->
+  <section class="card alerts-card" aria-label="Vehicle alerts" data-testid="alerts-card">
+    <div class="card-header">
+      <h2 class="card-label">Alerts</h2>
+    </div>
+    <ul class="alerts-list" id="alerts-list" data-testid="alerts-list">
+      <li class="alert-item alert-normal">
+        <span class="alert-icon">●</span>
+        <span class="alert-text">All systems nominal</span>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
